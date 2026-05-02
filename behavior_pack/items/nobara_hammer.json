@@ -1,0 +1,35 @@
+{
+  "format_version": "1.20.80",
+  "minecraft:item": {
+    "description": {
+      "identifier": "jjk:nobara_hammer",
+      "menu_category": {
+        "category": "equipment",
+        "group": "itemGroup.name.swords"
+      }
+    },
+    "components": {
+      "minecraft:icon": "nobara_hammer",
+      "minecraft:max_stack_size": 1,
+      "minecraft:damage": 6,
+      "minecraft:enchantable": {
+        "value": 15,
+        "slot": "sword"
+      },
+      "minecraft:shooter": {
+        "ammunition": [
+          {
+            "item": "jjk:cursed_nail",
+            "use_offhand": true,
+            "search_inventory": true,
+            "use_in_creative": true
+          }
+        ],
+        "max_draw_duration": 0.5,
+        "charge_on_draw": true,
+        "scale_power_by_draw_duration": false,
+        "projectile_entity": "jjk:cursed_nail_projectile"
+      }
+    }
+  }
+}

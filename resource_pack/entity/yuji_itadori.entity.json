@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+
+      "identifier": "jjk:yuji_itadori",
+
+      "materials": {
+        "default": "entity_alphatest"
+      },
+
+      "textures": {
+        "default": "textures/entity/yuji_itadori"
+      },
+
+      "geometry": {
+        "default": "geometry.yuji_model"
+      },
+
+      "render_controllers": [
+        "controller.render.yuji_itadori"
+      ],
+
+      "animation_controllers": [
+        { "move": "controller.animation.yuji_itadori" }
+      ],
+
+      "animations": {
+        "idle":  "animation.humanoid.base_pose",
+        "walk":  "animation.humanoid.walking",
+        "look":  "animation.humanoid.look_at_target.default",
+        "swing": "animation.humanoid.riding"
+      },
+
+      "scripts": {
+        "animate": [
+          { "move": "1.0" },
+          { "look": "1.0" }
+        ]
+      },
+
+      "spawn_egg": {
+        "base_color": "#1a1a2e",
+        "overlay_color": "#e94560"
+      }
+    }
+  }
+}

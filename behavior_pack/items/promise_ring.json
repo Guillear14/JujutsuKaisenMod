@@ -1,0 +1,19 @@
+{
+  "format_version": "1.20.80",
+  "minecraft:item": {
+    "description": {
+      "identifier": "jjk:promise_ring",
+      "menu_category": {
+        "category": "items",
+        "group": "itemGroup.name.miscFood"
+      }
+    },
+    "components": {
+      "minecraft:icon": "promise_ring",
+      "minecraft:max_stack_size": 1,
+      "minecraft:custom_components": [
+        "jjk:summon_rika"
+      ]
+    }
+  }
+}

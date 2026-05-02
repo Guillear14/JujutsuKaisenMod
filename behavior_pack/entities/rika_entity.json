@@ -1,0 +1,183 @@
+{
+  "format_version": "1.20.80",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "jjk:rika_entity",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false
+    },
+    "component_groups": {
+      "jjk:rika_tamed": {
+        "minecraft:is_tamed": {},
+        "minecraft:behavior.follow_owner": {
+          "priority": 3,
+          "speed_multiplier": 1.0,
+          "start_distance": 10,
+          "stop_distance": 2
+        },
+        "minecraft:behavior.owner_hurt_by_target": {
+          "priority": 1
+        },
+        "minecraft:behavior.owner_hurt_target": {
+          "priority": 2
+        },
+        "minecraft:sittable": {}
+      },
+      "jjk:rika_enraged": {
+        "minecraft:attack": {
+          "damage": 30
+        },
+        "minecraft:movement": {
+          "value": 0.5
+        },
+        "minecraft:scale": {
+          "value": 1.15
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "rika",
+          "curse",
+          "sorcerer",
+          "mob"
+        ]
+      },
+      "minecraft:collision_box": {
+        "width": 0.8,
+        "height": 2.2
+      },
+      "minecraft:health": {
+        "value": 400,
+        "max": 400
+      },
+      "minecraft:attack": {
+        "damage": 18
+      },
+      "minecraft:movement": {
+        "value": 0.38
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:navigation.walk": {
+        "can_pass_doors": true,
+        "can_open_doors": true,
+        "avoid_water": false
+      },
+      "minecraft:jump.static": {},
+      "minecraft:can_climb": {},
+      "minecraft:physics": {},
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:nameable": {},
+      "minecraft:scale": {
+        "value": 1.0
+      },
+      "minecraft:tameable": {
+        "probability": 1.0,
+        "tame_items": [],
+        "tame_event": {
+          "event": "jjk:on_tamed"
+        }
+      },
+
+      "minecraft:behavior.melee_attack": {
+        "priority": 4,
+        "speed_multiplier": 1.3,
+        "track_target": true
+      },
+      "minecraft:behavior.nearest_attackable_target": {
+        "priority": 5,
+        "must_see": true,
+        "reselect_targets": true,
+        "within_radius": 20,
+        "entity_types": [
+          {
+            "filters": {
+              "any_of": [
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "monster"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "undead"
+                }
+              ]
+            },
+            "max_dist": 20
+          }
+        ]
+      },
+      "minecraft:behavior.hurt_by_target": {
+        "priority": 1
+      },
+
+      "minecraft:behavior.random_stroll": {
+        "priority": 7,
+        "speed_multiplier": 0.6
+      },
+      "minecraft:behavior.look_at_player": {
+        "priority": 8,
+        "look_distance": 10,
+        "probability": 0.1
+      },
+      "minecraft:behavior.random_look_around": {
+        "priority": 9
+      },
+
+      "minecraft:timer": {
+        "time": 2,
+        "looping": true,
+        "time_down_event": {
+          "event": "jjk:rika_passive_regen"
+        }
+      },
+      "minecraft:despawn": {
+        "despawn_from_distance": {}
+      }
+    },
+    "events": {
+      "jjk:on_tamed": {
+        "add": {
+          "component_groups": [
+            "jjk:rika_tamed"
+          ]
+        },
+        "queue_command": {
+          "command": [
+            "particle minecraft:huge_explosion_emitter ~ ~1 ~",
+            "playsound mob.wither.spawn @a ~ ~ ~ 0.6 1.5",
+            "effect @s resistance 99999 1 true",
+            "effect @s fire_resistance 99999 0 true"
+          ]
+        }
+      },
+      "jjk:rika_enrage": {
+        "add": {
+          "component_groups": [
+            "jjk:rika_enraged"
+          ]
+        },
+        "queue_command": {
+          "command": [
+            "particle minecraft:dragon_breath_trail ~ ~1 ~",
+            "playsound mob.enderdragon.growl @a ~ ~ ~ 1 0.6"
+          ]
+        }
+      },
+      "jjk:rika_passive_regen": {
+        "queue_command": {
+          "command": [
+            "effect @s regeneration 3 1 true"
+          ]
+        }
+      }
+    }
+  }
+}

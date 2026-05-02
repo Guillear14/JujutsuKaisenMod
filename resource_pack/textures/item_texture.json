@@ -1,0 +1,30 @@
+{
+  "resource_pack_name": "Jujutsu Kaisen Resources",
+  "texture_name": "atlas.items",
+  "texture_data": {
+
+    "sukuna_finger": {
+      "textures": "textures/items/sukuna_finger"
+    },
+
+    "nobara_hammer": {
+      "textures": "textures/items/nobara_hammer"
+    },
+
+    "cursed_nail": {
+      "textures": "textures/items/cursed_nail"
+    },
+
+    "yuta_katana": {
+      "textures": "textures/items/yuta_katana"
+    },
+
+    "promise_ring": {
+      "textures": "textures/items/promise_ring"
+    },
+
+    "hollow_purple": {
+      "textures": "textures/items/hollow_purple"
+    }
+  }
+}

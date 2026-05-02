@@ -1,0 +1,22 @@
+## Jujutsu Kaisen Add-on — Nombres de ítems y entidades
+
+## ─── Ítems ───
+item.jjk:sukuna_finger.name=Dedo de Sukuna
+item.jjk:nobara_hammer.name=Martillo de Nobara
+item.jjk:cursed_nail.name=Clavo Maldito
+item.jjk:yuta_katana.name=Katana de Yuta
+item.jjk:promise_ring.name=Anillo de Promesa
+item.jjk:hollow_purple_item.name=Vacío Púrpura
+
+## ─── Entidades ───
+entity.jjk:yuji_itadori.name=Yuji Itadori
+entity.jjk:yuta_okkotsu.name=Yuta Okkotsu
+entity.jjk:rika_entity.name=Rika
+entity.jjk:special_curse.name=Maldición de Grado Especial
+entity.jjk:straw_doll.name=Muñeco de Paja
+
+## ─── Huevos de Spawn ───
+item.spawn_egg.entity.jjk:yuji_itadori.name=Generar Yuji Itadori
+item.spawn_egg.entity.jjk:yuta_okkotsu.name=Generar Yuta Okkotsu
+item.spawn_egg.entity.jjk:rika_entity.name=Generar Rika
+item.spawn_egg.entity.jjk:special_curse.name=Generar Maldición de Grado Especial
